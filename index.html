@@ -486,6 +486,24 @@ footer{background:#572E1D;padding:48px 48px 28px;display:flex;flex-direction:col
   
   .cookie-banner{padding:16px 20px;gap:14px;flex-direction:column}.cookie-banner p{white-space:normal}
 }
+
+/* OMBEE PROMO POPUP */
+.ombee-pop-overlay{position:fixed;inset:0;z-index:10050;background:rgba(0,22,77,.55);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.ombee-pop-overlay.show{opacity:1;visibility:visible}
+.ombee-pop{position:relative;background:#fff;border-radius:18px;max-width:640px;width:94vw;box-shadow:0 24px 70px rgba(0,22,77,.45);overflow:hidden;transform:translateY(16px);transition:transform .3s ease}
+.ombee-pop-overlay.show .ombee-pop{transform:none}
+.ombee-pop>img{display:block;width:100%;height:auto}
+.ombee-pop-close{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:#00164D;font-size:1rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,22,77,.25);display:flex;align-items:center;justify-content:center}
+.ombee-pop-close:hover{background:#015CFD;color:#fff}
+.ombee-pop-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 22px 18px}
+.ombee-pop-txt strong{display:block;font-size:1.15rem;font-weight:900;color:#00164D}
+.ombee-pop-txt span{font-size:.9rem;color:#4b5a7a}
+.ombee-pop-actions{display:flex;align-items:center;gap:14px}
+.ombee-pop-btn{background:linear-gradient(135deg,#015CFD,#2F80FF);color:#fff;padding:12px 26px;border-radius:12px;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 6px 18px rgba(1,92,253,.4);transition:.2s;white-space:nowrap}
+.ombee-pop-btn:hover{filter:brightness(.93);transform:translateY(-1px)}
+.ombee-pop-site{color:#015CFD;font-weight:800;font-size:.95rem;text-decoration:none;direction:ltr}
+.ombee-pop-site:hover{text-decoration:underline}
+@media(max-width:600px){.ombee-pop-foot{flex-direction:column;align-items:stretch;text-align:center}.ombee-pop-actions{justify-content:center}}
 </style>
 </head>
 <body>
@@ -742,6 +760,42 @@ footer{background:#572E1D;padding:48px 48px 28px;display:flex;flex-direction:col
 </footer>
 
 
+
+<!-- OMBEE PROMO POPUP -->
+<div class="ombee-pop-overlay" id="ombee-pop">
+  <div class="ombee-pop" role="dialog" aria-modal="true" aria-label="OMBee - עיצוב ובניית אתרים">
+    <button class="ombee-pop-close" type="button" aria-label="סגירה">✕</button>
+    <img src="images/ombee-promo.webp" alt="OMBee - עיצוב גרפי ובניית אתרים לעסקים" decoding="async">
+    <div class="ombee-pop-foot">
+      <div class="ombee-pop-txt">
+        <strong>יצירת קשר עכשיו</strong>
+        <span>לקבלת הצעה והתחלת פרויקט</span>
+      </div>
+      <div class="ombee-pop-actions">
+        <a class="ombee-pop-btn" href="https://ombee.co.il/contact.html" target="_blank" rel="noopener">ליצירת קשר</a>
+        <a class="ombee-pop-site" href="https://ombee.co.il" target="_blank" rel="noopener">ombee.co.il</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var seen=false; try{seen=!!sessionStorage.getItem('ombee-promo');}catch(e){}
+  var pop=document.getElementById('ombee-pop');
+  if(!pop||seen) return;
+  function close(){
+    pop.classList.remove('show');
+    try{sessionStorage.setItem('ombee-promo','1');}catch(e){}
+  }
+  setTimeout(function(){pop.classList.add('show');},1400);
+  pop.addEventListener('click',function(e){
+    if(e.target===pop||e.target.closest('.ombee-pop-close')) close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  Array.prototype.forEach.call(pop.querySelectorAll('a'),function(a){a.addEventListener('click',close);});
+})();
+</script>
 <script src="js/accessibility.js?v=4"></script>
 
 <!-- COOKIES BANNER -->
