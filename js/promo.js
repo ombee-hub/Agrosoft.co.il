@@ -8,7 +8,7 @@
   'use strict';
 
   var seen = false;
-  try { seen = !!sessionStorage.getItem('ombee-promo'); } catch (e) {}
+  try { seen = !!sessionStorage.getItem('ombee-promo-v2'); } catch (e) {}
   if (seen) return;
 
   var EN = (document.documentElement.lang || 'he').toLowerCase().indexOf('en') === 0;
@@ -64,7 +64,7 @@
 
   function close() {
     pop.classList.remove('show');
-    try { sessionStorage.setItem('ombee-promo', '1'); } catch (e) {}
+    try { sessionStorage.setItem('ombee-promo-v2', '1'); } catch (e) {}
   }
 
   setTimeout(function () { pop.classList.add('show'); }, 1400);
