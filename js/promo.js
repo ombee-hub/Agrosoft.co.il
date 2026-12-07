@@ -51,7 +51,7 @@
   pop.innerHTML =
     '<div class="ombee-pop" role="dialog" aria-modal="true" aria-label="' + T.aria + '">' +
       '<button class="ombee-pop-close" type="button" aria-label="' + T.close + '">✕</button>' +
-      '<img src="' + PRE + 'images/ombee-promo.webp" alt="' + T.alt + '" decoding="async">' +
+      '<img src="' + PRE + 'images/ombee-promo.webp?v=2" alt="' + T.alt + '" decoding="async">' +
       '<div class="ombee-pop-foot">' +
         '<div class="ombee-pop-txt"><strong>' + T.title + '</strong><span>' + T.sub + '</span></div>' +
         '<div class="ombee-pop-actions">' +
