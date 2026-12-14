@@ -126,6 +126,8 @@
   if (dd) {
     var trig = dd.querySelector('a');
     var hit = Array.prototype.some.call(dd.querySelectorAll('.mega a[href]'), function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('#') !== -1) return false; /* anchor links such as all-solutions never count */
       return fileOf(a) === page;
     });
     if (hit && trig) trig.classList.add('nav-active');
