@@ -95,10 +95,6 @@
   trig.setAttribute('aria-expanded', 'false');
 
   dd.addEventListener('mouseenter', open);
-  trig.addEventListener('click', function (e) {
-    e.preventDefault();
-    if (mega.classList.contains('open')) close(); else open();
-  });
   document.addEventListener('click', function (e) {
     if (!dd.contains(e.target)) close();
   });
