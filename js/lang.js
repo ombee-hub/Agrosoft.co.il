@@ -106,3 +106,28 @@
     a.addEventListener('click', function () { close(); });
   });
 })();
+
+/* ============================================================
+   Mark the current page in the desktop nav with a rounded pill,
+   like the OMBee site. The solutions trigger gets the pill when
+   the current page is one of its products.
+   ============================================================ */
+(function () {
+  'use strict';
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  function fileOf(a) {
+    var h = a.getAttribute('href') || '';
+    return h.split('/').pop().split('#')[0].split('?')[0].toLowerCase();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-links>a[href]'), function (a) {
+    if (fileOf(a) === page) a.classList.add('nav-active');
+  });
+  var dd = document.querySelector('.nav-links .dropdown');
+  if (dd) {
+    var trig = dd.querySelector('a');
+    var hit = Array.prototype.some.call(dd.querySelectorAll('.mega a[href]'), function (a) {
+      return fileOf(a) === page;
+    });
+    if (hit && trig) trig.classList.add('nav-active');
+  }
+})();
